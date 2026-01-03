@@ -1,0 +1,29 @@
+# Log files
+*.log
+
+# Temporary files
+/tmp/zomboid-chaos-active
+
+# User-specific local configs (keep the template .conf files in git)
+# Uncomment these if you want to ignore local modifications
+# zomboid-chaos-vars.conf
+# zomboid-chaos.conf
+
+# Backup files
+*.bak
+*~
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Testing artifacts
+test-results/
+test-logs/
