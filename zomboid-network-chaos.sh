@@ -156,6 +156,8 @@ apply_latency() {
     tc qdisc add dev $INTERFACE parent 1:3 handle 30: netem delay $delay $variance
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT1 0xffff flowid 1:3
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT2 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT1 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT2 0xffff flowid 1:3
     
     echo "latency: ${delay} ±${variance}" > /tmp/zomboid-chaos-active
     log "Applied latency: ${delay} ±${variance}"
@@ -172,6 +174,8 @@ apply_packetloss() {
     tc qdisc add dev $INTERFACE parent 1:3 handle 30: netem loss $loss
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT1 0xffff flowid 1:3
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT2 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT1 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT2 0xffff flowid 1:3
     
     echo "packet loss: ${loss}" > /tmp/zomboid-chaos-active
     log "Applied packet loss: ${loss}"
@@ -188,6 +192,8 @@ apply_throttle() {
     tc qdisc add dev $INTERFACE parent 1:3 handle 30: tbf rate $rate burst 32kbit latency 400ms
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT1 0xffff flowid 1:3
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT2 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT1 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT2 0xffff flowid 1:3
     
     echo "bandwidth throttle: ${rate}" > /tmp/zomboid-chaos-active
     log "Applied bandwidth throttle: ${rate}"
@@ -204,6 +210,8 @@ apply_corruption() {
     tc qdisc add dev $INTERFACE parent 1:3 handle 30: netem corrupt $corrupt
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT1 0xffff flowid 1:3
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT2 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT1 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT2 0xffff flowid 1:3
     
     echo "packet corruption: ${corrupt}" > /tmp/zomboid-chaos-active
     log "Applied packet corruption: ${corrupt}"
@@ -220,6 +228,8 @@ apply_duplicate() {
     tc qdisc add dev $INTERFACE parent 1:3 handle 30: netem duplicate $dup
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT1 0xffff flowid 1:3
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT2 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT1 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT2 0xffff flowid 1:3
     
     echo "packet duplication: ${dup}" > /tmp/zomboid-chaos-active
     log "Applied packet duplication: ${dup}"
@@ -240,6 +250,8 @@ apply_combined() {
     tc qdisc add dev $INTERFACE parent 1:3 handle 30: netem delay $delay $variance loss $loss
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT1 0xffff flowid 1:3
     tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip dport $PORT2 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT1 0xffff flowid 1:3
+    tc filter add dev $INTERFACE protocol ip parent 1:0 prio 3 u32 match ip sport $PORT2 0xffff flowid 1:3
     
     echo "combined: delay ${delay}±${variance}, loss ${loss}" > /tmp/zomboid-chaos-active
     log "Applied combined: delay ${delay}±${variance}, loss ${loss}"
